@@ -1,11 +1,17 @@
+import { useRef } from "react";
 import { scrollTo } from "../hooks";
 import avatar3d from "../assets/harsha_3d_avatar.png";
+import Hero3DCanvas from "./Hero3DCanvas";
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const portraitRef = useRef(null);
+
   return (
-    <section id="hero" className="hero">
+    <section id="hero" ref={heroRef} className="hero">
       <div className="hero-bg-glow g1" />
       <div className="hero-bg-glow g2" />
+      <Hero3DCanvas heroRef={heroRef} portraitRef={portraitRef} />
 
       <div className="hero-left">
         <div className="hero-badge">
@@ -35,12 +41,8 @@ export default function Hero() {
 
       <div className="hero-right">
         <div className="hero-photo-scene">
-          <svg className="hero-inkblot" viewBox="0 0 460 600" fill="none">
-            <path d="M230,35 Q355,15 400,110 Q445,205 420,310 Q405,375 368,420 Q322,472 255,498 Q188,524 130,490 Q72,456 44,376 Q16,296 42,200 Q68,104 158,55 Q192,36 230,35Z" fill="#0e0e0e"/>
-            <ellipse cx="230" cy="540" rx="120" ry="14" fill="#0d0d0d" opacity="0.6"/>
-          </svg>
           <div className="hero-glow-base" />
-          <div className="hero-photo-wrap">
+          <div className="hero-photo-wrap" ref={portraitRef}>
             <img
               src={avatar3d}
               alt="Sai Harsha Chaluvadi"
