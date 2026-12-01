@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import "./styles.css";
 import { useFadeIn } from "./hooks";
 
@@ -41,6 +42,7 @@ function App() {
       <Contact showToast={showToast} />
       <Footer />
       <div className={`toast${toast.show ? " show" : ""}`}>{toast.msg}</div>
+      <Analytics />
     </>
   );
 }
